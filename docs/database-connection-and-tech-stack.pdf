@@ -1,0 +1,862 @@
+%PDF-1.4
+%BT
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R 10 0 R 12 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 7086 >>
+stream
+1 1 1 rg
+0 0 612 792 re f
+0.1059 0.1647 0.2902 rg
+0 785 612 7 re f
+BT
+/F2 8.5 Tf
+0.1059 0.1647 0.2902 rg
+52 762 Td
+(BELTTRACK DATABASE CONNECTIVITY & TECH STACK) Tj
+ET
+BT
+/F1 8 Tf
+0.3608 0.3922 0.4392 rg
+455 762 Td
+(System Reference Guide) Tj
+ET
+BT
+/F1 7.5 Tf
+0.3608 0.3922 0.4392 rg
+52 749 Td
+(Supabase PostgreSQL, Prisma ORM, Next.js SSR & Security Layer) Tj
+ET
+0.8471 0.8627 0.8902 RG
+1 w
+52 741 m 560 741 l s
+BT
+/F2 18 Tf
+0.1059 0.1647 0.2902 rg
+52 720 Td
+(BeltTrack Database Connectivity & Tech Stack) Tj
+ET
+BT
+/F1 9.6 Tf
+0.1451 0.3882 0.9216 rg
+52 702 Td
+(Architectural Reference: How the Web Application Connects to PostgreSQL & Technology Inventory) Tj
+ET
+BT
+/F2 8.2 Tf
+0.3608 0.3922 0.4392 rg
+52 682 Td
+(Document Date:) Tj
+ET
+BT
+/F1 8.2 Tf
+0.1451 0.1647 0.2000 rg
+177 682 Td
+(December 2026) Tj
+ET
+BT
+/F2 8.2 Tf
+0.3608 0.3922 0.4392 rg
+52 670.5 Td
+(Application Runtime:) Tj
+ET
+BT
+/F1 8.2 Tf
+0.1451 0.1647 0.2000 rg
+177 670.5 Td
+(Next.js 16.4.6 \(App Router\) on Node.js >=20.9.0) Tj
+ET
+BT
+/F2 8.2 Tf
+0.3608 0.3922 0.4392 rg
+52 659 Td
+(Database Engine:) Tj
+ET
+BT
+/F1 8.2 Tf
+0.1451 0.1647 0.2000 rg
+177 659 Td
+(Supabase PostgreSQL via Prisma ORM 6.4.1) Tj
+ET
+BT
+/F2 8.2 Tf
+0.3608 0.3922 0.4392 rg
+52 647.5 Td
+(Auth & Session Layer:) Tj
+ET
+BT
+/F1 8.2 Tf
+0.1451 0.1647 0.2000 rg
+177 647.5 Td
+(Supabase Auth \(@supabase/ssr 0.12.7 + @supabase/supabase-js 2.118.0\)) Tj
+ET
+0.9569 0.9647 0.9804 rg
+52 577 508 55 re f
+0.1451 0.3882 0.9216 RG
+2 w
+52 577 m 52 632 l s
+BT
+/F2 8.2 Tf
+0.1451 0.3882 0.9216 rg
+64 621 Td
+(ARCHITECTURAL PRINCIPLE: FAIL-CLOSED TENANT ISOLATION) Tj
+ET
+BT
+/F1 8.5 Tf
+0.1451 0.1647 0.2000 rg
+64 610 Td
+(BeltTrack never allows the browser to talk directly to PostgreSQL tables. Every database read and write passes) Tj
+ET
+BT
+/F1 8.5 Tf
+0.1451 0.1647 0.2000 rg
+64 599 Td
+(through Next.js App Router API routes, where Supabase JWT verification, Prisma query scoping \(school_id\), and) Tj
+ET
+BT
+/F1 8.5 Tf
+0.1451 0.1647 0.2000 rg
+64 588 Td
+(PostgreSQL Row-Level Security \(RLS\) work together to enforce strict school-level data isolation.) Tj
+ET
+BT
+/F2 10 Tf
+0.1059 0.1647 0.2902 rg
+52 564 Td
+(1. END-TO-END DATABASE CONNECTION TOPOLOGY) Tj
+ET
+0.1451 0.3882 0.9216 RG
+1.2 w
+52 558 m 560 558 l s
+BT
+/F1 9.2 Tf
+0.1451 0.1647 0.2000 rg
+52 546 Td
+(BeltTrack separates identity verification \(Supabase Auth\) from structured multi-tenant domain data) Tj
+ET
+BT
+/F1 9.2 Tf
+0.1451 0.1647 0.2000 rg
+52 533.5 Td
+(\(PostgreSQL accessed through Prisma ORM\).) Tj
+ET
+0.9569 0.9647 0.9804 rg
+52 284 508 234 re f
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 506 Td
+([ Browser \(React 19 UI + @supabase/ssr\) ]) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 496 Td
+(       |  HTTPS Requests + HTTP-only Supabase Session Cookies) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 486 Td
+(       v) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 476 Td
+([ Next.js Edge/Proxy Layer \(src/proxy.ts\) ]) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 466 Td
+(       |-- 1. Upstash Redis Rate Limiting \(@upstash/ratelimit\)) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 456 Td
+(       |-- 2. Same-Origin CSRF Validation \(src/lib/csrf.ts\)) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 446 Td
+(       |-- 3. Per-Request CSP Nonce Injection) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 436 Td
+(       |-- 4. supabase.auth.getUser\(\) Token Refresh) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 426 Td
+(       v) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 416 Td
+([ Next.js API Route Handlers \(src/app/api/**\) ]) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 406 Td
+(       |-- 1. Zod Payload Validation \(src/lib/validation/schemas.ts\)) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 396 Td
+(       |-- 2. Server Auth Guard \(src/lib/auth-guard.ts\)) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 386 Td
+(       |      Resolves supabaseUid -> PostgreSQL User -> schoolId) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 376 Td
+(       |-- 3. Scoped Prisma Extension \(src/lib/prisma-extension.ts\)) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 366 Td
+(       v) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 356 Td
+([ Dual PostgreSQL Channels \(prisma/schema.prisma\) ]) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 346 Td
+(       |-- Runtime Queries: DATABASE_URL \(:6543?pgbouncer=true\)) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 336 Td
+(       |-- Migrations/DDL:  DIRECT_URL   \(:5432 session connection\)) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 326 Td
+(       v) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 316 Td
+([ Supabase PostgreSQL Engine ]) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 306 Td
+(       |-- 14 school_id-scoped tables + VerificationCode) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 296 Td
+(       |-- RLS Policies using app.current_school_id & app.current_user_id) Tj
+ET
+BT
+/F2 10 Tf
+0.1059 0.1647 0.2902 rg
+52 271 Td
+(2. HOW THE WEB APP CONNECTS TO THE DATABASE) Tj
+ET
+0.1451 0.3882 0.9216 RG
+1.2 w
+52 265 m 560 265 l s
+BT
+/F2 9.2 Tf
+0.1059 0.1647 0.2902 rg
+52 253 Td
+(A. Dual Connection Strings \(Pooler vs. Direct\)) Tj
+ET
+BT
+/F1 9.2 Tf
+0.1451 0.1647 0.2000 rg
+52 242 Td
+(In prisma/schema.prisma, Prisma is configured with two PostgreSQL URLs to remain compatible with serverless) Tj
+ET
+BT
+/F1 9.2 Tf
+0.1451 0.1647 0.2000 rg
+52 229.5 Td
+(Next.js deployments on Vercel:) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 214 Td
+(- DATABASE_URL \(Port 6543 with ?pgbouncer=true\): Used by PrismaClient at runtime for all application queries.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 202 Td
+(  Routes through Supabase PgBouncer transaction pooling so serverless functions do not exhaust PostgreSQL) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 190 Td
+(  connection limits.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 175 Td
+(- DIRECT_URL \(Port 5432\): Used exclusively by Prisma CLI migrations \(npm run db:migrate and npm run db:push\) for) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 163 Td
+(  DDL schema changes that cannot run over transaction-mode PgBouncer.) Tj
+ET
+BT
+/F2 9.2 Tf
+0.1059 0.1647 0.2902 rg
+52 148 Td
+(B. Next.js Singleton Client & Boot Validation) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 137 Td
+(- Singleton Pool \(src/lib/prisma.ts\): Stores PrismaClient on globalThis.prisma during development so Next.js hot) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 125 Td
+(  reloads do not open duplicate database connection pools.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 110 Td
+(- Fail-Closed Startup \(src/instrumentation.ts -> src/lib/env-validation.ts\): When the Node.js runtime boots,) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 98 Td
+(  validateEnvironment\(\) verifies DATABASE_URL, DIRECT_URL, Supabase keys, Upstash Redis, and SMTP credentials.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 86 Td
+(  In production, missing or placeholder values throw a fatal error instead of degrading silently.) Tj
+ET
+0.3608 0.3922 0.4392 RG
+0.6 w
+52 44 m 560 44 l s
+BT
+/F1 7.2 Tf
+0.3608 0.3922 0.4392 rg
+52 30 Td
+(BeltTrack Database Connectivity & Tech Stack  |  Page 1 of 3) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 8056 >>
+stream
+1 1 1 rg
+0 0 612 792 re f
+0.1059 0.1647 0.2902 rg
+0 785 612 7 re f
+BT
+/F2 8.5 Tf
+0.1059 0.1647 0.2902 rg
+52 762 Td
+(BELTTRACK DATABASE CONNECTIVITY & TECH STACK) Tj
+ET
+BT
+/F1 8 Tf
+0.3608 0.3922 0.4392 rg
+455 762 Td
+(System Reference Guide) Tj
+ET
+BT
+/F1 7.5 Tf
+0.3608 0.3922 0.4392 rg
+52 749 Td
+(Supabase PostgreSQL, Prisma ORM, Next.js SSR & Security Layer) Tj
+ET
+0.8471 0.8627 0.8902 RG
+1 w
+52 741 m 560 741 l s
+BT
+/F2 9.2 Tf
+0.1059 0.1647 0.2902 rg
+52 720 Td
+(C. Supabase Client Triad \(Identity & Auth Handshake\)) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 709 Td
+(- Browser Client \(src/lib/supabase/client.ts\): Uses createBrowserClient\(@supabase/ssr\) for client-side auth) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 697 Td
+(  state events \(onAuthStateChange\).) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 682 Td
+(- SSR Server Client \(src/lib/supabase/server.ts\): Uses createServerClient\(@supabase/ssr\) wired to Next.js async) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 670 Td
+(  cookies\(\) with path="/", sameSite="lax", and secure=true in production.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 655 Td
+(- Admin Client \(src/lib/supabase/admin.ts\): Uses SUPABASE_SERVICE_ROLE_KEY strictly on the server for user) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 643 Td
+(  provisioning, password resets, and scheduled account purges. Fails closed with HTTP 503 if unconfigured.) Tj
+ET
+BT
+/F2 9.2 Tf
+0.1059 0.1647 0.2902 rg
+52 628 Td
+(D. Multi-Tenant Enforcement Pipeline \(Defense in Depth\)) Tj
+ET
+BT
+/F1 9.2 Tf
+0.1451 0.1647 0.2000 rg
+52 617 Td
+(When an authenticated request hits a protected API route \(e.g. /api/attendance, /api/ledger,) Tj
+ET
+BT
+/F1 9.2 Tf
+0.1451 0.1647 0.2000 rg
+52 604.5 Td
+(/api/techniques/verify\):) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 589 Td
+(- Step 1 - Identity Guard \(src/lib/auth-guard.ts\): Calls supabase.auth.getUser\(\) and queries prisma.user using) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 577 Td
+(  supabaseUid \(or normalized email\). It verifies the account is ACTIVE \(blocking PENDING_APPROVAL and) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 565 Td
+(  DELETION_PENDING\) and extracts schoolId strictly from the database record, never from the request body.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 550 Td
+(- Step 2 - Prisma Query Extension \(src/lib/prisma-extension.ts\): createTenantPrisma\(schoolId\) wraps) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 538 Td
+(  $allModels.$allOperations to inject schoolId into every read filter \(where\) and reject any write payload whose) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 526 Td
+(  schoolId mismatches the session tenant.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 511 Td
+(- Step 3 - Transaction RLS Binding \(withTenantTransaction\): Executes SELECT set_config\('app.current_school_id',) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 499 Td
+(  ...\) and SELECT set_config\('app.current_user_id', ...\) inside a Prisma transaction so PostgreSQL FORCE ROW) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 487 Td
+(  LEVEL SECURITY policies in prisma/rls_policies.sql enforce tenant boundaries at the SQL engine level.) Tj
+ET
+BT
+/F2 10 Tf
+0.1059 0.1647 0.2902 rg
+52 467 Td
+(3. DATABASE SCHEMA SUMMARY \(15 MODELS, 8 ENUMS\)) Tj
+ET
+0.1451 0.3882 0.9216 RG
+1.2 w
+52 461 m 560 461 l s
+BT
+/F1 9.2 Tf
+0.1451 0.1647 0.2000 rg
+52 449 Td
+(Defined in prisma/schema.prisma with school_id foreign keys and composite indexes:) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 433.5 Td
+(- Core Tenancy & Identity: School, User \(linked via supabase_uid\), StudentProfile, GuardianStudent,) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 421.5 Td
+(  VerificationCode.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 406.5 Td
+(- Curriculum & Progression: RankTrack, Rank, Technique, TechniqueProgress.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 391.5 Td
+(- Operations & Compliance: ClassSchedule, Attendance \(server timestamped, idempotency-keyed\), LedgerEntry) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 379.5 Td
+(  \(append-only, REC-[YEAR]-[DISCIPLINE]-[INCREMENT]\), ReceiptCounter, InactivityAlert \(>=10 days absent\),) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 367.5 Td
+(  DeletionRequest, AuditLog.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 352.5 Td
+(- Domain Enums: Role \(OWNER, COACH, STUDENT, GUARDIAN\), MembershipStatus, DeletionTargetType,) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 340.5 Td
+(  DeletionRequestStatus, PaymentMethod, TransactionType, TechniqueStatus, VerificationPurpose.) Tj
+ET
+BT
+/F2 10 Tf
+0.1059 0.1647 0.2902 rg
+52 320.5 Td
+(4. COMPLETE BELTTRACK TECHNOLOGY STACK) Tj
+ET
+0.1451 0.3882 0.9216 RG
+1.2 w
+52 314.5 m 560 314.5 l s
+0.9569 0.9647 0.9804 rg
+52 88.5 508 214 re f
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 290.5 Td
+(LAYER                    TECHNOLOGY / PACKAGE             VERSION    ROLE IN BELTTRACK) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 280.5 Td
+(----------------------------------------------------------------------------------------------) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 270.5 Td
+(Framework & Runtime      Next.js \(App Router\)             ^16.4.6    SSR, RSC, API routes, proxy.ts) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 260.5 Td
+(                         React & React DOM                ^19.3.1    Interactive UI & modal state) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 250.5 Td
+(                         Node.js                          >=20.9.0   Serverless & build runtime) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 240.5 Td
+(Language & Validation    TypeScript \(strict mode\)         ^5.6.3     End-to-end static type safety) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 230.5 Td
+(                         Zod                              ^4.6.7     Runtime payload & schema rules) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 220.5 Td
+(Database & ORM           PostgreSQL \(Supabase hosted\)     Managed    Primary ACID multi-tenant DB) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 210.5 Td
+(                         Prisma Client & CLI              ^6.4.1     Type-safe queries & migrations) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 200.5 Td
+(Auth & Identity          @supabase/ssr                    ^0.12.7    HTTP-only SSR cookie sessions) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 190.5 Td
+(                         @supabase/supabase-js            ^2.118.0   Auth & Admin SDK operations) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 180.5 Td
+(Styling & Tokens         Tailwind CSS / PostCSS           ^3.4.19    Token-mapped utility classes) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 170.5 Td
+(                         tokens-complete.json + audit.js  Custom     100% token compliance \(0 hex\)) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 160.5 Td
+(                         Lucide React + clsx/tw-merge     ^0.460.0   Accessible UI icons & classes) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 150.5 Td
+(Security & Rate Limit    @upstash/redis & ratelimit       1.41/2.2   Distributed IP rate limiting) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 140.5 Td
+(                         Node crypto / src/lib/csrf.ts    Built-in   HMAC cookies, OTP pepper, CSRF) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 130.5 Td
+(Email Delivery           Nodemailer                       ^10.5.0    SMTP 6-digit OTP verification) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 120.5 Td
+(Quality & CI/CD          ESLint + eslint-config-next      ^9.39.5    Static code analysis) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 110.5 Td
+(                         Node test runner + Playwright    ^1.65.1    32 unit tests + E2E specs) Tj
+ET
+BT
+/F4 7.6 Tf
+0.1451 0.1647 0.2000 rg
+62 100.5 Td
+(                         GitHub Actions + Vercel          Cloud      CI gates, hourly purge, host) Tj
+ET
+0.3608 0.3922 0.4392 RG
+0.6 w
+52 44 m 560 44 l s
+BT
+/F1 7.2 Tf
+0.3608 0.3922 0.4392 rg
+52 30 Td
+(BeltTrack Database Connectivity & Tech Stack  |  Page 2 of 3) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 1607 >>
+stream
+1 1 1 rg
+0 0 612 792 re f
+0.1059 0.1647 0.2902 rg
+0 785 612 7 re f
+BT
+/F2 8.5 Tf
+0.1059 0.1647 0.2902 rg
+52 762 Td
+(BELTTRACK DATABASE CONNECTIVITY & TECH STACK) Tj
+ET
+BT
+/F1 8 Tf
+0.3608 0.3922 0.4392 rg
+455 762 Td
+(System Reference Guide) Tj
+ET
+BT
+/F1 7.5 Tf
+0.3608 0.3922 0.4392 rg
+52 749 Td
+(Supabase PostgreSQL, Prisma ORM, Next.js SSR & Security Layer) Tj
+ET
+0.8471 0.8627 0.8902 RG
+1 w
+52 741 m 560 741 l s
+BT
+/F2 10 Tf
+0.1059 0.1647 0.2902 rg
+52 715 Td
+(5. KEY INTEGRATION FILES REFERENCE) Tj
+ET
+0.1451 0.3882 0.9216 RG
+1.2 w
+52 709 m 560 709 l s
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 697 Td
+(- prisma/schema.prisma & prisma/rls_policies.sql: Canonical data model, PgBouncer/Direct URLs, and SQL RLS) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 685 Td
+(  policies.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 670 Td
+(- src/lib/prisma.ts & src/lib/prisma-extension.ts: Singleton Prisma instance, $extends tenant isolation, and RLS) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 658 Td
+(  transaction wrapper.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 643 Td
+(- src/lib/supabase/client.ts, server.ts, admin.ts: Browser, SSR cookie, and privileged admin Supabase clients.) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 628 Td
+(- src/lib/auth-guard.ts & src/proxy.ts: Edge/proxy rate limiting, CSRF checks, CSP nonces, and fail-closed DB) Tj
+ET
+BT
+/F1 8.8 Tf
+0.1451 0.1647 0.2000 rg
+64 616 Td
+(  tenant resolution.) Tj
+ET
+0.3608 0.3922 0.4392 RG
+0.6 w
+52 44 m 560 44 l s
+BT
+/F1 7.2 Tf
+0.3608 0.3922 0.4392 rg
+52 30 Td
+(BeltTrack Database Connectivity & Tech Stack  |  Page 3 of 3) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 11 0 R >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000013 00000 n 
+0000000062 00000 n 
+0000000133 00000 n 
+0000000230 00000 n 
+0000000332 00000 n 
+0000000437 00000 n 
+0000000532 00000 n 
+0000007670 00000 n 
+0000007826 00000 n 
+0000015934 00000 n 
+0000016091 00000 n 
+0000017751 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+17909
+%%EOF
