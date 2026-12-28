@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { collectEnvironmentIssues, validateEnvironment } from '../src/lib/env-validation.ts';
+import {
+  collectEnvironmentIssues,
+  DEFAULT_FEEDBACK_ENDPOINT,
+  getFeedbackEndpoint,
+  validateEnvironment
+} from '../src/lib/env-validation.ts';
 
 const VALID_ENV = {
   DATABASE_URL: 'postgresql://user:pass@localhost:6543/belttrack?pgbouncer=true',
@@ -97,4 +102,29 @@ test('validateEnvironment fails closed in production', () => {
       /DELETION_PURGE_SECRET \(missing\)/
     );
   });
+});
+
+test('FEEDBACK is optional with default fallback and validated when configured', () => {
+  assert.equal(getFeedbackEndpoint({}), DEFAULT_FEEDBACK_ENDPOINT);
+  assert.equal(
+    getFeedbackEndpoint({ FEEDBACK: '  https://formspree.io/f/custom123  ' }),
+    'https://formspree.io/f/custom123'
+  );
+
+  assert.deepEqual(
+    collectEnvironmentIssues({ ...VALID_ENV, FEEDBACK: 'https://formspree.io/f/xljnzdad' }),
+    []
+  );
+
+  const invalidFeedbackIssues = collectEnvironmentIssues({
+    ...VALID_ENV,
+    FEEDBACK: 'not-a-valid-url'
+  });
+  assert.ok(invalidFeedbackIssues.some((issue) => issue.name === 'FEEDBACK'));
+
+  const placeholderFeedbackIssues = collectEnvironmentIssues({
+    ...VALID_ENV,
+    FEEDBACK: '<YOUR-FORMSPREE-URL>'
+  });
+  assert.ok(placeholderFeedbackIssues.some((issue) => issue.name === 'FEEDBACK'));
 });

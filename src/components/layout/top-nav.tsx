@@ -7,10 +7,12 @@ import { useAuth } from '@/context/auth-context';
 
 export function TopNav({
   onOpenDirectory,
-  onOpenLogin
+  onOpenLogin,
+  onOpenFeedback
 }: {
   onOpenDirectory?: () => void;
   onOpenLogin?: () => void;
+  onOpenFeedback?: () => void;
 }) {
   const { activeSchool } = useTenant();
   const { activeRole, switchRole, user, isRealSession, sessionError, logout } = useAuth();
@@ -49,7 +51,7 @@ export function TopNav({
         )}
 
         {/* Persona Switcher, Actions & Auth */}
-        <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-center sm:justify-end">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto justify-center sm:justify-end">
           {/* Public School Directory Trigger: hidden when owner or student has signed in or signed up */}
           {!isRealSession && (
             <button
@@ -108,6 +110,20 @@ export function TopNav({
             >
               {sessionError}
             </span>
+          )}
+
+          {onOpenFeedback && (
+            <button
+              id="btn-open-feedback"
+              type="button"
+              onClick={onOpenFeedback}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-label font-medium bg-surface-container text-surface-foreground border border-outline-variant hover:bg-surface-container-high hover:shadow-soft transition-all duration-[600ms] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary"
+            >
+              <svg className="w-3.5 h-3.5 text-outline" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              Feedback
+            </button>
           )}
 
           {/* Real Auth Actions */}

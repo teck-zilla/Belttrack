@@ -4,6 +4,7 @@ import test from 'node:test';
 import {
   attendanceCheckInSchema,
   emailSchema,
+  feedbackSchema,
   joinCodeManagementSchema,
   ledgerEntrySchema,
   passwordCreationSchema,
@@ -162,4 +163,39 @@ test('join code management validates rotate and revoke actions', () => {
   assert.equal(revoke.success, true);
   assert.equal(invalidRevoke.success, false);
   assert.equal(invalidCode.success, false);
+});
+
+test('feedback schema validates category, optional email, and message length', () => {
+  assert.equal(
+    feedbackSchema.safeParse({
+      category: 'bug',
+      email: '  Coach@Example.COM ',
+      message: ' Attendance check-in toast overlapped the card header. '
+    }).success,
+    true
+  );
+
+  const withoutEmail = feedbackSchema.parse({
+    category: 'feature',
+    email: '   ',
+    message: 'Please allow filtering students by belt rank track.'
+  });
+  assert.equal(withoutEmail.email, undefined);
+
+  assert.equal(
+    feedbackSchema.safeParse({
+      category: 'general',
+      email: 'not-an-email',
+      message: 'Great app for tracking classes!'
+    }).success,
+    false
+  );
+
+  assert.equal(
+    feedbackSchema.safeParse({
+      category: 'general',
+      message: 'Too short'
+    }).success,
+    false
+  );
 });

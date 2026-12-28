@@ -232,6 +232,16 @@ export function getRateLimitConfig(pathname: string, method: string): RateLimitR
     };
   }
 
+  // 5b. Moderate: Feedback submissions (Formspree spam protection)
+  if (pathname === '/api/feedback' && normalizedMethod === 'POST') {
+    return {
+      key: 'feedback_submit',
+      limit: 5,
+      windowSeconds: 15 * 60, // 15 minutes
+      description: 'feedback submissions'
+    };
+  }
+
   // 6. Lenient: Public school directory and authenticated profile reads
   if (
     (pathname === '/api/schools/directory' ||
