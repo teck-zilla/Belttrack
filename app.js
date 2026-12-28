@@ -69,6 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const modalTerms = document.getElementById('modal-terms');
   const modalLogin = document.getElementById('modal-login');
+  const modalFeedback = document.getElementById('modal-feedback');
   const btnOpenLogin = document.getElementById('btn-open-login');
   const btnCloseLogin = document.getElementById('btn-close-login');
   const btnCancelLogin = document.getElementById('btn-cancel-login');
@@ -78,6 +79,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const inputLoginPassword = document.getElementById('input-login-password');
   const errorLoginEmail = document.getElementById('error-login-email');
   const errorLoginPassword = document.getElementById('error-login-password');
+  const btnOpenFeedback = document.getElementById('btn-open-feedback');
+  const btnCloseFeedback = document.getElementById('btn-close-feedback');
+  const btnCancelFeedback = document.getElementById('btn-cancel-feedback');
+  const formFeedback = document.getElementById('form-feedback');
+  const selectFeedbackCategory = document.getElementById('select-feedback-category');
+  const inputFeedbackEmail = document.getElementById('input-feedback-email');
+  const inputFeedbackMessage = document.getElementById('input-feedback-message');
+  const errorFeedbackEmail = document.getElementById('error-feedback-email');
+  const errorFeedbackMessage = document.getElementById('error-feedback-message');
+  const feedbackSubmitStatus = document.getElementById('feedback-submit-status');
+  const btnSubmitFeedback = document.getElementById('btn-submit-feedback');
   const btnOpenTerms = document.getElementById('btn-open-terms');
   const btnCloseTerms = document.getElementById('btn-close-terms');
   const btnAcknowledgeTerms = document.getElementById('btn-acknowledge-terms');
@@ -678,6 +690,7 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (modal === modalDirectory) updateDynamicTitle('Public School Directory');
       else if (modal === modalTerms) updateDynamicTitle('Terms & Conditions');
       else if (modal === modalLogin) updateDynamicTitle('Sign In');
+      else if (modal === modalFeedback) updateDynamicTitle('Send Feedback');
     }
   }
 
@@ -687,6 +700,10 @@ document.addEventListener('DOMContentLoaded', () => {
       updateDynamicTitle('Dashboard');
       modal.querySelectorAll('.input-error').forEach((el) => el.classList.remove('input-error'));
       modal.querySelectorAll('.form-field-error').forEach((el) => el.classList.remove('active'));
+      if (modal === modalFeedback && feedbackSubmitStatus) {
+        feedbackSubmitStatus.classList.remove('active', 'error');
+        feedbackSubmitStatus.textContent = '';
+      }
       if (modal === modalJoin) {
         resetJoinPassword();
         if (checkboxJoinTerms) checkboxJoinTerms.checked = false;
@@ -826,8 +843,99 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnCloseTerms) btnCloseTerms.addEventListener('click', () => closeModal(modalTerms));
   if (btnAcknowledgeTerms) btnAcknowledgeTerms.addEventListener('click', () => closeModal(modalTerms));
 
+  // Feedback Modal
+  if (btnOpenFeedback) btnOpenFeedback.addEventListener('click', () => openModal(modalFeedback));
+  if (btnCloseFeedback) btnCloseFeedback.addEventListener('click', () => closeModal(modalFeedback));
+  if (btnCancelFeedback) btnCancelFeedback.addEventListener('click', () => closeModal(modalFeedback));
+
+  if (formFeedback) {
+    const FEEDBACK_ENDPOINT = window.__BELTTRACK_FEEDBACK_ENDPOINT__ || 'https://formspree.io/f/xljnzdad';
+
+    formFeedback.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (feedbackSubmitStatus) {
+        feedbackSubmitStatus.classList.remove('active', 'error');
+        feedbackSubmitStatus.textContent = '';
+      }
+
+      const categoryVal = selectFeedbackCategory ? selectFeedbackCategory.value : 'General Feedback';
+      const emailVal = inputFeedbackEmail ? inputFeedbackEmail.value.trim() : '';
+      const messageVal = inputFeedbackMessage ? inputFeedbackMessage.value.trim() : '';
+
+      let hasError = false;
+      if (emailVal && !isValidEmail(emailVal)) {
+        if (inputFeedbackEmail) inputFeedbackEmail.classList.add('input-error');
+        if (errorFeedbackEmail) errorFeedbackEmail.classList.add('active');
+        hasError = true;
+      } else {
+        if (inputFeedbackEmail) inputFeedbackEmail.classList.remove('input-error');
+        if (errorFeedbackEmail) errorFeedbackEmail.classList.remove('active');
+      }
+
+      if (messageVal.length < 10) {
+        if (inputFeedbackMessage) inputFeedbackMessage.classList.add('input-error');
+        if (errorFeedbackMessage) errorFeedbackMessage.classList.add('active');
+        hasError = true;
+      } else {
+        if (inputFeedbackMessage) inputFeedbackMessage.classList.remove('input-error');
+        if (errorFeedbackMessage) errorFeedbackMessage.classList.remove('active');
+      }
+
+      if (hasError) return;
+
+      const payload = {
+        category: categoryVal,
+        message: messageVal,
+        source: 'BeltTrack Standalone Preview',
+        _subject: `[BeltTrack Feedback] ${categoryVal}`
+      };
+
+      if (emailVal) {
+        payload.email = emailVal;
+        payload._replyto = emailVal;
+      }
+
+      try {
+        if (btnSubmitFeedback) {
+          btnSubmitFeedback.disabled = true;
+          btnSubmitFeedback.textContent = 'Sending...';
+        }
+
+        const res = await fetch(FEEDBACK_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error('Failed to send feedback');
+        }
+
+        if (feedbackSubmitStatus) {
+          feedbackSubmitStatus.textContent = 'Thank you! Your feedback has been sent.';
+          feedbackSubmitStatus.classList.remove('error');
+          feedbackSubmitStatus.classList.add('active');
+        }
+        if (inputFeedbackMessage) inputFeedbackMessage.value = '';
+      } catch {
+        if (feedbackSubmitStatus) {
+          feedbackSubmitStatus.textContent = 'Unable to deliver feedback right now. Please try again later.';
+          feedbackSubmitStatus.classList.add('active', 'error');
+        }
+      } finally {
+        if (btnSubmitFeedback) {
+          btnSubmitFeedback.disabled = false;
+          btnSubmitFeedback.textContent = 'Send Feedback';
+        }
+      }
+    });
+  }
+
   // Close on backdrop click
-  [modalRegister, modalJoin, modalDirectory, modalTerms].forEach((modal) => {
+  [modalRegister, modalJoin, modalDirectory, modalTerms, modalLogin, modalFeedback].forEach((modal) => {
     if (!modal) return;
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeModal(modal);
@@ -842,6 +950,7 @@ document.addEventListener('DOMContentLoaded', () => {
       closeModal(modalDirectory);
       closeModal(modalTerms);
       closeModal(modalLogin);
+      closeModal(modalFeedback);
       if (window.location.pathname === '/' || window.location.pathname.endsWith('index.html')) {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: 'smooth' });

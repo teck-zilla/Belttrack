@@ -51,6 +51,13 @@ const SECRET_MIN_LENGTHS: Record<string, number> = {
   SMTP_PASS: 8
 };
 
+export const DEFAULT_FEEDBACK_ENDPOINT = 'https://formspree.io/f/xljnzdad';
+
+export function getFeedbackEndpoint(env: NodeJS.ProcessEnv = process.env): string {
+  const configured = env.FEEDBACK?.trim();
+  return configured || DEFAULT_FEEDBACK_ENDPOINT;
+}
+
 export interface EnvironmentIssue {
   name: string;
   reason: string;
@@ -121,6 +128,15 @@ export function collectEnvironmentIssues(env: NodeJS.ProcessEnv = process.env): 
   const upstashUrl = env.UPSTASH_REDIS_REST_URL?.trim();
   if (upstashUrl && !hasPlaceholder(upstashUrl) && !isValidHttpUrl(upstashUrl)) {
     issues.push({ name: 'UPSTASH_REDIS_REST_URL', reason: 'must be a valid URL' });
+  }
+
+  const feedbackEndpoint = env.FEEDBACK?.trim();
+  if (feedbackEndpoint) {
+    if (hasPlaceholder(feedbackEndpoint)) {
+      issues.push({ name: 'FEEDBACK', reason: 'contains a placeholder value' });
+    } else if (!isValidHttpUrl(feedbackEndpoint)) {
+      issues.push({ name: 'FEEDBACK', reason: 'must be a valid URL' });
+    }
   }
 
   const smtpPort = env.SMTP_PORT?.trim();

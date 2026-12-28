@@ -7,6 +7,7 @@ import { RoleEntryCards } from '@/components/home/role-entry-cards';
 import { PreviewDashboard } from '@/components/home/preview-dashboard';
 import { LoginModal } from '@/components/home/login-modal';
 import { StudentJoinModal } from '@/components/home/student-join-modal';
+import { FeedbackModal } from '@/components/home/feedback-modal';
 import { useAccessibleModal } from '@/components/home/use-accessible-modal';
 import { useAuth } from '@/context/auth-context';
 import { schoolRegistrationSchema } from '@/lib/validation/schemas';
@@ -64,6 +65,7 @@ export default function HomePage() {
   const [isDirectoryModalOpen, setDirectoryModalOpen] = useState(false);
   const [isTermsModalOpen, setTermsModalOpen] = useState(false);
   const [isLoginModalOpen, setLoginModalOpen] = useState(false);
+  const [isFeedbackModalOpen, setFeedbackModalOpen] = useState(false);
 
   const handleCloseRegister = useCallback(() => {
     setRegisterModalOpen(false);
@@ -74,6 +76,7 @@ export default function HomePage() {
   const handleCloseDirectory = useCallback(() => setDirectoryModalOpen(false), []);
   const handleCloseTerms = useCallback(() => setTermsModalOpen(false), []);
   const handleCloseLogin = useCallback(() => setLoginModalOpen(false), []);
+  const handleCloseFeedback = useCallback(() => setFeedbackModalOpen(false), []);
 
   const registerModalRef = useAccessibleModal(isRegisterModalOpen, handleCloseRegister, '#btn-open-register');
   const directoryModalRef = useAccessibleModal(isDirectoryModalOpen, handleCloseDirectory, '#btn-open-directory');
@@ -498,6 +501,7 @@ export default function HomePage() {
       <TopNav
         onOpenDirectory={() => setDirectoryModalOpen(true)}
         onOpenLogin={() => setLoginModalOpen(true)}
+        onOpenFeedback={() => setFeedbackModalOpen(true)}
       />
 
       <main className="flex-1">
@@ -1247,6 +1251,12 @@ export default function HomePage() {
         onClose={handleCloseLogin}
         onSwitchToRegister={() => setRegisterModalOpen(true)}
         onSwitchToJoin={() => setJoinModalOpen(true)}
+      />
+
+      {/* MODAL 6: PRODUCT FEEDBACK */}
+      <FeedbackModal
+        isOpen={isFeedbackModalOpen}
+        onClose={handleCloseFeedback}
       />
 
       {/* MODAL 4: TERMS & CONDITIONS */}

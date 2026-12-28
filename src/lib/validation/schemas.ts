@@ -262,3 +262,27 @@ export const joinCodeManagementSchema = z.object({
   message: 'Custom code is not allowed when revoking a join code',
   path: ['customCode']
 });
+
+/**
+ * 9. USER FEEDBACK SUBMISSION SCHEMA
+ */
+export const feedbackCategoryEnum = z.enum([
+  'general',
+  'bug',
+  'feature'
+]);
+
+export const feedbackSchema = z.object({
+  category: feedbackCategoryEnum.default('general'),
+  email: z.preprocess(
+    (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+    optionalEmailSchema
+  ),
+  message: z
+    .string()
+    .trim()
+    .min(10, 'Feedback message must be at least 10 characters')
+    .max(2000, 'Feedback message must not exceed 2000 characters')
+});
+
+export type FeedbackInput = z.infer<typeof feedbackSchema>;
