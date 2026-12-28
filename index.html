@@ -75,13 +75,21 @@
           <span class="tenant-code" id="display-tenant-code">KAIZEN-2026</span>
         </div>
 
-        <!-- Header Actions: Theme Toggle, Feedback, Public Directory & Role Switcher -->
+        <!-- Header Actions: Theme Toggle, Guide, Feedback, Public Directory & Role Switcher -->
         <div class="nav-actions">
           <button type="button" class="btn-theme-toggle" id="btn-toggle-theme" aria-label="Switch to dark mode" aria-pressed="false">
             <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
             <span id="theme-toggle-label">Dark</span>
+          </button>
+          <button type="button" class="btn-guide" id="btn-open-guide" aria-label="Open User Guide" title="User Guide">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path stroke-linecap="round" d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span class="guide-btn-label">Guide</span>
           </button>
           <button type="button" class="btn-feedback" id="btn-open-feedback">
             <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -454,6 +462,7 @@
           Strict Multi-Tenancy • Zero Monetization Core • Self-Contained Source of Truth
         </p>
         <div class="footer-links">
+          <button type="button" class="btn-footer-link" id="btn-open-guide-footer">User Guide</button>
           <button type="button" class="btn-footer-link" id="btn-open-terms">Terms &amp; Conditions</button>
         </div>
       </div>
@@ -891,6 +900,116 @@
             <button type="submit" class="btn-modal-submit" id="btn-submit-feedback">Send Feedback</button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- MODAL 7: INTERACTIVE USER GUIDE -->
+    <div class="modal-backdrop" id="modal-guide" role="dialog" aria-modal="true"
+      aria-labelledby="title-guide-modal">
+      <div class="modal-card modal-card-wide">
+        <div class="modal-head">
+          <div class="modal-title-group">
+            <div class="brand-symbol" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+            <div>
+              <span class="modal-tag">Interactive Manual • BeltTrack V2</span>
+              <h3 class="modal-title" id="title-guide-modal">BeltTrack User Guide</h3>
+            </div>
+          </div>
+          <button type="button" class="btn-close-modal" id="btn-close-guide" aria-label="Close user guide modal">✕</button>
+        </div>
+
+        <div class="guide-tabs" role="tablist" aria-label="User Guide Sections">
+          <button type="button" role="tab" class="guide-tab active" data-guide-tab="quickstart" aria-selected="true">Quick Start</button>
+          <button type="button" role="tab" class="guide-tab" data-guide-tab="owner" aria-selected="false">Owner / Coach</button>
+          <button type="button" role="tab" class="guide-tab" data-guide-tab="student" aria-selected="false">Student &amp; Guardian</button>
+          <button type="button" role="tab" class="guide-tab" data-guide-tab="rules" aria-selected="false">Rules &amp; FAQ</button>
+        </div>
+
+        <div class="terms-body">
+          <div class="guide-panel active" data-guide-panel="quickstart">
+            <div class="guide-callout">
+              <h4 class="terms-heading">Zero-Account Evaluation vs. Live Tenant Mode</h4>
+              <p class="terms-text">Visitors can explore all role dashboards immediately in Demo Preview Mode using sample data, or create an academy/member account to persist live records into PostgreSQL.</p>
+            </div>
+            <section class="guide-step-card">
+              <h4 class="terms-heading">1. Switch Demo Personas &amp; Disciplines</h4>
+              <p class="terms-text">Toggle the header selector between Owner / Head Coach and Student / Guardian, or switch disciplines (BJJ, Karate, Taekwondo, Judo, Muay Thai, Krav Maga) in the dashboard bar.</p>
+            </section>
+            <section class="guide-step-card">
+              <h4 class="terms-heading">2. Theme Toggle &amp; Product Feedback</h4>
+              <p class="terms-text">Use the Dark / Light toggle in the header anytime and click Feedback in the header to report bugs or request improvements directly to the team.</p>
+            </section>
+            <section class="guide-step-card">
+              <h4 class="terms-heading">3. Discover Accredited Schools</h4>
+              <p class="terms-text">Click Public Directory in the top navigation to browse listed academies by name, city, and discipline without exposing private student rosters or ledgers.</p>
+            </section>
+          </div>
+
+          <div class="guide-panel" data-guide-panel="owner">
+            <section class="guide-step-card">
+              <h4 class="terms-heading">1. Register a New School Tenant</h4>
+              <p class="terms-text">Select Register Martial Arts School, enter your academy details, custom Join Code (WORD-DISC-NUM, e.g. KAIZEN-BJJ-2026), and a strong 15+ character passphrase. Confirm ownership using the 6-digit email OTP code.</p>
+            </section>
+            <section class="guide-step-card">
+              <h4 class="terms-heading">2. Approve Pending Students &amp; Manage Join Codes</h4>
+              <p class="terms-text">New student sign-ups start in PENDING_APPROVAL status until authorized in the Approvals modal. Approving a minor automatically activates linked guardian accounts.</p>
+            </section>
+            <section class="guide-step-card">
+              <h4 class="terms-heading">3. Roll-Call Attendance &amp; Technique Sign-Off</h4>
+              <p class="terms-text">Coaches record attendance using server-verified timestamps (backdating is blocked) and verify curriculum techniques toward promotion while monitoring 10+ day inactivity alerts.</p>
+            </section>
+            <section class="guide-step-card">
+              <h4 class="terms-heading">4. Immutable Tuition Ledger</h4>
+              <p class="terms-text">Log off-platform cash, bank transfer, or manual card settlements with immutable slugs (REC-YYYY-DISCIPLINE-N). Corrections use offsetting reversal entries.</p>
+            </section>
+          </div>
+
+          <div class="guide-panel" data-guide-panel="student">
+            <section class="guide-step-card">
+              <h4 class="terms-heading">1. Join an Academy with School Code</h4>
+              <p class="terms-text">Click Join with Code, enter the code from your head coach, provide your details, date of birth, and a 15+ character passphrase, then confirm your email with the 6-digit OTP.</p>
+            </section>
+            <section class="guide-step-card">
+              <h4 class="terms-heading">2. Pending Approval &amp; Minor Guardian Rules</h4>
+              <p class="terms-text">Accounts stay in PENDING_APPROVAL until coach sign-off. For students under 18, check Minor and supply Guardian Full Name for scoped read-only visibility.</p>
+            </section>
+            <section class="guide-step-card">
+              <h4 class="terms-heading">3. Track Rank Readiness &amp; Reset Password</h4>
+              <p class="terms-text">Monitor classes attended, days in rank, and verified techniques. Forgot your password? Click Sign In and use Forgot password? for an in-modal 6-digit OTP reset.</p>
+            </section>
+          </div>
+
+          <div class="guide-panel" data-guide-panel="rules">
+            <section class="guide-step-card">
+              <h4 class="terms-heading">Strict Password &amp; Email Verification Rules</h4>
+              <p class="terms-text">Passwords must be 15 to 128 characters, avoid personal words, and pass data-breach screening. A reachable inbox is required for 6-digit verification codes.</p>
+            </section>
+            <section class="guide-step-card">
+              <h4 class="terms-heading">Multi-Role Browser Testing Tip</h4>
+              <p class="terms-text">Standard browsers share one cookie jar across tabs. Test Owner and Student simultaneously using separate browsers, separate browser profiles, or an Incognito window.</p>
+            </section>
+            <section class="guide-step-card">
+              <h4 class="terms-heading">Account Deletion &amp; 14-Day Grace Period</h4>
+              <p class="terms-text">Signed-in users can request account or school deletion from the dashboard. Private records lock immediately during the 14-day grace period prior to scheduled purge.</p>
+            </section>
+          </div>
+        </div>
+
+        <div class="guide-footer-row">
+          <div class="guide-cta-row">
+            <button type="button" class="btn-guide-cta" data-guide-jump="register">Register School</button>
+            <button type="button" class="btn-guide-cta" data-guide-jump="join">Join with Code</button>
+            <button type="button" class="btn-guide-cta" data-guide-jump="feedback">Send Feedback</button>
+          </div>
+          <button type="button" class="btn-modal-submit" id="btn-acknowledge-guide">Got It &amp; Close</button>
+        </div>
       </div>
     </div>
 

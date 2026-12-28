@@ -70,6 +70,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalTerms = document.getElementById('modal-terms');
   const modalLogin = document.getElementById('modal-login');
   const modalFeedback = document.getElementById('modal-feedback');
+  const modalGuide = document.getElementById('modal-guide');
+  const btnOpenGuide = document.getElementById('btn-open-guide');
+  const btnOpenGuideFooter = document.getElementById('btn-open-guide-footer');
+  const btnCloseGuide = document.getElementById('btn-close-guide');
+  const btnAcknowledgeGuide = document.getElementById('btn-acknowledge-guide');
+  const guideTabs = document.querySelectorAll('[data-guide-tab]');
+  const guidePanels = document.querySelectorAll('[data-guide-panel]');
+  const guideJumpButtons = document.querySelectorAll('[data-guide-jump]');
   const btnOpenLogin = document.getElementById('btn-open-login');
   const btnCloseLogin = document.getElementById('btn-close-login');
   const btnCancelLogin = document.getElementById('btn-cancel-login');
@@ -722,6 +730,7 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (modal === modalTerms) updateDynamicTitle('Terms & Conditions');
       else if (modal === modalLogin) updateDynamicTitle('Sign In');
       else if (modal === modalFeedback) updateDynamicTitle('Send Feedback');
+      else if (modal === modalGuide) updateDynamicTitle('User Guide');
     }
   }
 
@@ -874,6 +883,41 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnCloseTerms) btnCloseTerms.addEventListener('click', () => closeModal(modalTerms));
   if (btnAcknowledgeTerms) btnAcknowledgeTerms.addEventListener('click', () => closeModal(modalTerms));
 
+  // User Guide Modal
+  function activateGuideTab(tabName) {
+    guideTabs.forEach((btn) => {
+      const isActive = btn.getAttribute('data-guide-tab') === tabName;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+    });
+    guidePanels.forEach((panel) => {
+      const isActive = panel.getAttribute('data-guide-panel') === tabName;
+      panel.classList.toggle('active', isActive);
+    });
+  }
+
+  if (btnOpenGuide) btnOpenGuide.addEventListener('click', () => openModal(modalGuide));
+  if (btnOpenGuideFooter) btnOpenGuideFooter.addEventListener('click', () => openModal(modalGuide));
+  if (btnCloseGuide) btnCloseGuide.addEventListener('click', () => closeModal(modalGuide));
+  if (btnAcknowledgeGuide) btnAcknowledgeGuide.addEventListener('click', () => closeModal(modalGuide));
+
+  guideTabs.forEach((tabBtn) => {
+    tabBtn.addEventListener('click', () => {
+      const targetTab = tabBtn.getAttribute('data-guide-tab');
+      if (targetTab) activateGuideTab(targetTab);
+    });
+  });
+
+  guideJumpButtons.forEach((jumpBtn) => {
+    jumpBtn.addEventListener('click', () => {
+      const target = jumpBtn.getAttribute('data-guide-jump');
+      closeModal(modalGuide);
+      if (target === 'register') openModal(modalRegister);
+      else if (target === 'join') openModal(modalJoin);
+      else if (target === 'feedback') openModal(modalFeedback);
+    });
+  });
+
   // Feedback Modal
   if (btnOpenFeedback) btnOpenFeedback.addEventListener('click', () => openModal(modalFeedback));
   if (btnCloseFeedback) btnCloseFeedback.addEventListener('click', () => closeModal(modalFeedback));
@@ -966,7 +1010,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Close on backdrop click
-  [modalRegister, modalJoin, modalDirectory, modalTerms, modalLogin, modalFeedback].forEach((modal) => {
+  [modalRegister, modalJoin, modalDirectory, modalTerms, modalLogin, modalFeedback, modalGuide].forEach((modal) => {
     if (!modal) return;
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeModal(modal);
@@ -982,6 +1026,7 @@ document.addEventListener('DOMContentLoaded', () => {
       closeModal(modalTerms);
       closeModal(modalLogin);
       closeModal(modalFeedback);
+      closeModal(modalGuide);
       if (window.location.pathname === '/' || window.location.pathname.endsWith('index.html')) {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: 'smooth' });

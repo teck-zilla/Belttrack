@@ -9,11 +9,13 @@ import { useTheme } from '@/context/theme-context';
 export function TopNav({
   onOpenDirectory,
   onOpenLogin,
-  onOpenFeedback
+  onOpenFeedback,
+  onOpenGuide
 }: {
   onOpenDirectory?: () => void;
   onOpenLogin?: () => void;
   onOpenFeedback?: () => void;
+  onOpenGuide?: () => void;
 }) {
   const { activeSchool } = useTenant();
   const { activeRole, switchRole, user, isRealSession, sessionError, logout } = useAuth();
@@ -113,6 +115,24 @@ export function TopNav({
             >
               {sessionError}
             </span>
+          )}
+
+          {onOpenGuide && (
+            <button
+              id="btn-open-guide"
+              type="button"
+              onClick={onOpenGuide}
+              aria-label="Open User Guide"
+              title="User Guide"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[10px] text-xs font-label font-medium bg-surface-container text-surface-foreground border border-outline-variant hover:bg-surface-container-high hover:shadow-soft transition-all duration-[600ms] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary"
+            >
+              <svg className="w-3.5 h-3.5 text-tertiary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path strokeLinecap="round" d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span className="hidden xl:inline">Guide</span>
+            </button>
           )}
 
           {onOpenFeedback && (

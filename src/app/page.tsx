@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import dynamic from 'next/dynamic';
 import { TopNav } from '@/components/layout/top-nav';
 import { HeroSection } from '@/components/home/hero-section';
 import { RoleEntryCards } from '@/components/home/role-entry-cards';
@@ -8,6 +9,11 @@ import { PreviewDashboard } from '@/components/home/preview-dashboard';
 import { LoginModal } from '@/components/home/login-modal';
 import { StudentJoinModal } from '@/components/home/student-join-modal';
 import { FeedbackModal } from '@/components/home/feedback-modal';
+
+const UserGuideModal = dynamic(
+  () => import('@/components/home/user-guide-modal').then((mod) => mod.UserGuideModal),
+  { ssr: false }
+);
 import { useAccessibleModal } from '@/components/home/use-accessible-modal';
 import { useAuth } from '@/context/auth-context';
 import { schoolRegistrationSchema } from '@/lib/validation/schemas';
@@ -66,6 +72,7 @@ export default function HomePage() {
   const [isTermsModalOpen, setTermsModalOpen] = useState(false);
   const [isLoginModalOpen, setLoginModalOpen] = useState(false);
   const [isFeedbackModalOpen, setFeedbackModalOpen] = useState(false);
+  const [isUserGuideOpen, setUserGuideOpen] = useState(false);
 
   const handleCloseRegister = useCallback(() => {
     setRegisterModalOpen(false);
@@ -77,6 +84,7 @@ export default function HomePage() {
   const handleCloseTerms = useCallback(() => setTermsModalOpen(false), []);
   const handleCloseLogin = useCallback(() => setLoginModalOpen(false), []);
   const handleCloseFeedback = useCallback(() => setFeedbackModalOpen(false), []);
+  const handleCloseUserGuide = useCallback(() => setUserGuideOpen(false), []);
 
   const registerModalRef = useAccessibleModal(isRegisterModalOpen, handleCloseRegister, '#btn-open-register');
   const directoryModalRef = useAccessibleModal(isDirectoryModalOpen, handleCloseDirectory, '#btn-open-directory');
@@ -502,6 +510,7 @@ export default function HomePage() {
         onOpenDirectory={() => setDirectoryModalOpen(true)}
         onOpenLogin={() => setLoginModalOpen(true)}
         onOpenFeedback={() => setFeedbackModalOpen(true)}
+        onOpenGuide={() => setUserGuideOpen(true)}
       />
 
       <main className="flex-1">
@@ -544,6 +553,14 @@ export default function HomePage() {
             <span>• Private Martial Arts Management OS</span>
           </div>
           <div className="flex items-center gap-4">
+            <button
+              id="btn-open-guide-footer"
+              type="button"
+              onClick={() => setUserGuideOpen(true)}
+              className="text-tertiary underline underline-offset-2 hover:text-primary transition-colors cursor-pointer"
+            >
+              User Guide
+            </button>
             <button
               type="button"
               onClick={() => setTermsModalOpen(true)}
@@ -1258,6 +1275,19 @@ export default function HomePage() {
         isOpen={isFeedbackModalOpen}
         onClose={handleCloseFeedback}
       />
+
+      {/* MODAL 7: INTERACTIVE USER GUIDE */}
+      {isUserGuideOpen && (
+        <UserGuideModal
+          isOpen={isUserGuideOpen}
+          onClose={handleCloseUserGuide}
+          onOpenRegister={() => setRegisterModalOpen(true)}
+          onOpenJoin={() => setJoinModalOpen(true)}
+          onOpenLogin={() => setLoginModalOpen(true)}
+          onOpenDirectory={() => setDirectoryModalOpen(true)}
+          onOpenFeedback={() => setFeedbackModalOpen(true)}
+        />
+      )}
 
       {/* MODAL 4: TERMS & CONDITIONS */}
       {isTermsModalOpen && (
