@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: [
     './src/**/*.{js,ts,jsx,tsx,mdx}',
     './index.html'
@@ -55,6 +56,11 @@ const config: Config = {
         outline: {
           DEFAULT: 'var(--color-outline)',
           variant: 'var(--color-outline-variant)',
+        },
+        scrim: 'var(--color-scrim)',
+        belt: {
+          white: 'var(--color-palette-neutral-100)',
+          black: 'var(--color-palette-neutral-20)',
         },
       },
       fontFamily: {

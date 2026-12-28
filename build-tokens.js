@@ -151,6 +151,31 @@ for (const [typoName, token] of Object.entries(typography)) {
 
 varCss += `}\n`;
 
+// 7. DARK MODE COLOUR ROLES & ELEVATION OVERRIDES
+const darkColourRoles = tokens['colour roles dark'] || {};
+if (Object.keys(darkColourRoles).length > 0) {
+  function buildDarkDeclarations(indent) {
+    let block = `${indent}color-scheme: dark;\n`;
+    for (const [roleName, token] of Object.entries(darkColourRoles)) {
+      const kebab = roleName.toLowerCase().replace(/\s+/g, '-');
+      const resolved = resolveRef(token.value, tokens);
+      block += `${indent}--color-${kebab}: ${resolved};\n`;
+      if (kebab === 'secondary-container') {
+        block += `${indent}--color-secondary-containe: ${resolved};\n`;
+      }
+    }
+    for (const key of Object.keys(effects)) {
+      const kebab = key.toLowerCase().replace(/\s+/g, '-');
+      block += `${indent}--effect-${kebab}-color: #00000073;\n`;
+    }
+    return block;
+  }
+
+  varCss += `\n/* ==========================================================================\n   7. DARK MODE THEME TOKENS (MATERIAL DESIGN 3)\n   ========================================================================== */\n`;
+  varCss += `:root[data-theme="dark"] {\n${buildDarkDeclarations('  ')}}\n\n`;
+  varCss += `@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n${buildDarkDeclarations('    ')}  }\n}\n`;
+}
+
 fs.writeFileSync(path.resolve(__dirname, 'variables.css'), varCss, 'utf8');
 console.log('variables.css written successfully.');
 

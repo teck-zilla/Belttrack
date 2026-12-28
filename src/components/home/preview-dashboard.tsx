@@ -157,8 +157,8 @@ export const DISCIPLINE_DASHBOARD_CONFIG: Record<DisciplineType, DisciplineDashb
       },
       beltVisual: {
         type: 'bjj',
-        bodyClass: 'bg-surface-container-lowest',
-        barClass: 'bg-inverse-surface',
+        bodyClass: 'bg-belt-white',
+        barClass: 'bg-belt-black',
         stripeCount: 3,
         ariaLabel: 'White Belt with 3 Stripes',
       },
@@ -216,7 +216,7 @@ export const DISCIPLINE_DASHBOARD_CONFIG: Record<DisciplineType, DisciplineDashb
       beltVisual: {
         type: 'karate',
         bodyClass: 'bg-warning',
-        barClass: 'bg-inverse-surface',
+        barClass: 'bg-belt-black',
         stripeCount: 1,
         ariaLabel: 'Yellow Belt (8th Kyu)',
       },
@@ -332,7 +332,7 @@ export const DISCIPLINE_DASHBOARD_CONFIG: Record<DisciplineType, DisciplineDashb
       beltVisual: {
         type: 'judo',
         bodyClass: 'bg-warning',
-        barClass: 'bg-inverse-surface',
+        barClass: 'bg-belt-black',
         stripeCount: 0,
         ariaLabel: 'Yellow Belt (5th Kyu Gokyo)',
       },
@@ -895,7 +895,7 @@ export function PreviewDashboard() {
 
             {/* Visual Martial Arts Belt */}
             <div
-              className="relative w-full h-8 rounded-sm bg-surface-container-lowest border-2 border-outline mb-4 flex items-center justify-between overflow-hidden shadow-soft-2"
+              className="relative w-full h-8 rounded-sm bg-belt-white border-2 border-outline mb-4 flex items-center justify-between overflow-hidden shadow-soft-2"
               aria-label={rank?.title ?? config.card1.beltVisual.ariaLabel}
             >
               {/* Belt Body */}
@@ -915,7 +915,7 @@ export function PreviewDashboard() {
                       key={idx}
                       className={`w-1.5 h-6 rounded-sm ${
                         idx < config.card1.beltVisual.stripeCount
-                          ? 'bg-surface-container-lowest'
+                          ? 'bg-belt-white'
                           : 'bg-transparent border border-dashed border-outline-variant'
                       }`}
                     />

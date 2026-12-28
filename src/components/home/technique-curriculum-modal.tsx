@@ -1034,7 +1034,7 @@ export function TechniqueCurriculumModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="curriculum-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-inverse-surface bg-opacity-60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-scrim bg-opacity-60 backdrop-blur-sm"
     >
       <div
         ref={modalRef}

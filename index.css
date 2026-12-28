@@ -67,6 +67,7 @@ textarea {
   margin: 0 auto;
   padding: 12px 24px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -177,12 +178,14 @@ textarea {
 /* Nav Actions */
 .nav-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
 
 .btn-directory,
-.btn-feedback {
+.btn-feedback,
+.btn-theme-toggle {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -221,7 +224,8 @@ textarea {
 }
 
 .btn-directory:hover,
-.btn-feedback:hover {
+.btn-feedback:hover,
+.btn-theme-toggle:hover {
   background-color: var(--color-surface-container-high);
   box-shadow: var(--shadow-soft-shadow);
 }
@@ -728,7 +732,7 @@ textarea {
   position: relative;
   width: 100%;
   height: 34px;
-  background-color: var(--color-surface-container-lowest);
+  background-color: var(--color-palette-neutral-100);
   border: 2px solid var(--color-outline);
   border-radius: 4px;
   display: flex;
@@ -742,7 +746,7 @@ textarea {
 .belt-body {
   width: 75%;
   height: 100%;
-  background-color: var(--color-surface-container-lowest);
+  background-color: var(--color-palette-neutral-100);
   border-right: 2px solid var(--color-outline);
   position: relative;
 }
@@ -759,7 +763,7 @@ textarea {
 .belt-rank-bar {
   width: 25%;
   height: 100%;
-  background-color: var(--color-inverse-surface);
+  background-color: var(--color-palette-neutral-20);
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -770,7 +774,7 @@ textarea {
   width: 5px;
   height: 22px;
   border-radius: 1px;
-  background-color: var(--color-surface-container-lowest);
+  background-color: var(--color-palette-neutral-100);
 }
 
 .belt-stripe.empty {
