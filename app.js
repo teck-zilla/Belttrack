@@ -91,6 +91,37 @@ document.addEventListener('DOMContentLoaded', () => {
   const feedbackSubmitStatus = document.getElementById('feedback-submit-status');
   const btnSubmitFeedback = document.getElementById('btn-submit-feedback');
   const btnOpenTerms = document.getElementById('btn-open-terms');
+  const btnToggleTheme = document.getElementById('btn-toggle-theme');
+  const themeToggleLabel = document.getElementById('theme-toggle-label');
+
+  function syncThemeButton(mode) {
+    if (!btnToggleTheme) return;
+    const isDark = mode === 'dark';
+    btnToggleTheme.setAttribute('aria-pressed', String(isDark));
+    btnToggleTheme.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    if (themeToggleLabel) themeToggleLabel.textContent = isDark ? 'Light' : 'Dark';
+    const svg = btnToggleTheme.querySelector('svg');
+    if (svg) {
+      svg.innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="4" /><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />'
+        : '<path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />';
+    }
+  }
+
+  const initialMode = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  syncThemeButton(initialMode);
+
+  if (btnToggleTheme) {
+    btnToggleTheme.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('belttrack-theme', next);
+      } catch {}
+      syncThemeButton(next);
+    });
+  }
   const btnCloseTerms = document.getElementById('btn-close-terms');
   const btnAcknowledgeTerms = document.getElementById('btn-acknowledge-terms');
 

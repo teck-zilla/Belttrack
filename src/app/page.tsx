@@ -564,7 +564,7 @@ export default function HomePage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby={registerSuccessData ? "title-launchpad-modal" : "title-register-modal"}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface bg-opacity-60 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim bg-opacity-60 backdrop-blur-sm"
         >
           <div ref={registerModalRef} className="w-full max-w-lg p-4 sm:p-6 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-hard-2 max-h-[90vh] overflow-y-auto">
             {registerSuccessData ? (
@@ -1175,7 +1175,7 @@ export default function HomePage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="title-directory-modal"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface bg-opacity-60 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim bg-opacity-60 backdrop-blur-sm"
         >
           <div ref={directoryModalRef} className="w-full max-w-lg p-4 sm:p-6 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-hard-2 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
@@ -1265,7 +1265,7 @@ export default function HomePage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="title-terms-modal"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface bg-opacity-60 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim bg-opacity-60 backdrop-blur-sm"
         >
           <div ref={termsModalRef} className="w-full max-w-lg p-4 sm:p-6 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-hard-2 max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-outline-variant">

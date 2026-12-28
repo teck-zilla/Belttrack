@@ -1,10 +1,9 @@
-import { headers } from 'next/headers';
-
-
+import { cookies, headers } from 'next/headers';
 import type { Metadata } from 'next';
 import '@/styles/globals.css';
 import { TenantProvider } from '@/context/tenant-context';
 import { AuthProvider } from '@/context/auth-context';
+import { ThemeProvider, type ThemeMode } from '@/context/theme-context';
 import { DynamicTitle } from '@/components/layout/dynamic-title';
 
 export const metadata: Metadata = {
@@ -63,10 +62,23 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  await headers();
+  const headerList = await headers();
+  const nonce = headerList.get('x-nonce') || undefined;
+  const cookieStore = await cookies();
+  const cookieTheme = cookieStore.get('belttrack-theme')?.value;
+  const initialTheme: ThemeMode | undefined =
+    cookieTheme === 'dark' || cookieTheme === 'light' ? cookieTheme : undefined;
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme={initialTheme} suppressHydrationWarning>
       <head>
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('belttrack-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();"
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -75,12 +87,14 @@ export default async function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-surface text-surface-foreground font-body antialiased">
-        <TenantProvider>
-          <AuthProvider>
-            <DynamicTitle />
-            {children}
-          </AuthProvider>
-        </TenantProvider>
+        <ThemeProvider initialTheme={initialTheme}>
+          <TenantProvider>
+            <AuthProvider>
+              <DynamicTitle />
+              {children}
+            </AuthProvider>
+          </TenantProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

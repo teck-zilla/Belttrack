@@ -384,3 +384,106 @@
   --typography-label-small-letter-spacing: 0.055px;
 
 }
+
+/* ==========================================================================
+   7. DARK MODE THEME TOKENS (MATERIAL DESIGN 3)
+   ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #608af8ff;
+  --color-on-primary: #05080fff;
+  --color-primary-container: #121c33ff;
+  --color-on-primary-container: #a8beffff;
+  --color-secondary: #8c9cb2ff;
+  --color-on-secondary: #05070bff;
+  --color-secondary-container: #1a2331ff;
+  --color-secondary-containe: #1a2331ff;
+  --color-on-secondary-container: #b9c7daff;
+  --color-tertiary: #78a3ffff;
+  --color-on-tertiary: #030a1cff;
+  --color-tertiary-container: #142b6aff;
+  --color-on-tertiary-container: #bdd0ffff;
+  --color-error: #ffb4a4ff;
+  --color-on-error: #410001ff;
+  --color-error-container: #690003ff;
+  --color-on-error-container: #ffdad2ff;
+  --color-surface: #0b0c0fff;
+  --color-on-surface: #e5e5edff;
+  --color-surface-variant: #32353eff;
+  --color-on-surface-variant: #afb1bdff;
+  --color-surface-container-highest: #35373eff;
+  --color-surface-container-high: #23252bff;
+  --color-surface-container: #1a1c21ff;
+  --color-surface-container-low: #1a1c21ff;
+  --color-surface-container-lowest: #131419ff;
+  --color-inverse-surface: #e5e5edff;
+  --color-inverse-on-surface: #202227ff;
+  --color-surface-tint: #608af8ff;
+  --color-surface-tint-colour: #608af8ff;
+  --color-outline: #767884ff;
+  --color-outline-variant: #32353eff;
+  --color-inverse-primary: #1b2a4aff;
+  --color-background: #0b0c0fff;
+  --color-on-background: #e5e5edff;
+  --color-surface-bright: #23252bff;
+  --color-surface-dim-variant: #07080bff;
+  --color-scrim: #000000ff;
+  --color-shadow: #000000ff;
+  --effect-soft-shadow-color: #00000073;
+  --effect-medium-shadow-color: #00000073;
+  --effect-hard-shadow-color: #00000073;
+  --effect-soft-shadow-2-color: #00000073;
+  --effect-medium-shadow-2-color: #00000073;
+  --effect-hard-shadow-2-color: #00000073;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-primary: #608af8ff;
+    --color-on-primary: #05080fff;
+    --color-primary-container: #121c33ff;
+    --color-on-primary-container: #a8beffff;
+    --color-secondary: #8c9cb2ff;
+    --color-on-secondary: #05070bff;
+    --color-secondary-container: #1a2331ff;
+    --color-secondary-containe: #1a2331ff;
+    --color-on-secondary-container: #b9c7daff;
+    --color-tertiary: #78a3ffff;
+    --color-on-tertiary: #030a1cff;
+    --color-tertiary-container: #142b6aff;
+    --color-on-tertiary-container: #bdd0ffff;
+    --color-error: #ffb4a4ff;
+    --color-on-error: #410001ff;
+    --color-error-container: #690003ff;
+    --color-on-error-container: #ffdad2ff;
+    --color-surface: #0b0c0fff;
+    --color-on-surface: #e5e5edff;
+    --color-surface-variant: #32353eff;
+    --color-on-surface-variant: #afb1bdff;
+    --color-surface-container-highest: #35373eff;
+    --color-surface-container-high: #23252bff;
+    --color-surface-container: #1a1c21ff;
+    --color-surface-container-low: #1a1c21ff;
+    --color-surface-container-lowest: #131419ff;
+    --color-inverse-surface: #e5e5edff;
+    --color-inverse-on-surface: #202227ff;
+    --color-surface-tint: #608af8ff;
+    --color-surface-tint-colour: #608af8ff;
+    --color-outline: #767884ff;
+    --color-outline-variant: #32353eff;
+    --color-inverse-primary: #1b2a4aff;
+    --color-background: #0b0c0fff;
+    --color-on-background: #e5e5edff;
+    --color-surface-bright: #23252bff;
+    --color-surface-dim-variant: #07080bff;
+    --color-scrim: #000000ff;
+    --color-shadow: #000000ff;
+    --effect-soft-shadow-color: #00000073;
+    --effect-medium-shadow-color: #00000073;
+    --effect-hard-shadow-color: #00000073;
+    --effect-soft-shadow-2-color: #00000073;
+    --effect-medium-shadow-2-color: #00000073;
+    --effect-hard-shadow-2-color: #00000073;
+  }
+}
